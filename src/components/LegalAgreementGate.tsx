@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ShieldAlert, CheckSquare, Square, ExternalLink, Lock, LogOut } from 'lucide-react';
 
-export const LEGAL_AGREEMENT_STORAGE_KEY = 'mindhive_legal_agreement_v1';
+export const LEGAL_AGREEMENT_STORAGE_KEY = 'mindhive_legal_agreement_v1'; // gitleaks:allow (localStorage key name)
 export const LEGAL_AGREEMENT_VERSION = '2026-12-04-v2.0';
 export const LEGAL_REVOKED_EVENT = 'mindhive-legal-agreement-revoked';
 
