@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public-by-design Firebase web client config (restricted via HTTP referrers & Firestore rules; see SECURITY.md)"
+paths = [
+  '''^firebase-applet-config\.json$''',
+]
