@@ -31,3 +31,12 @@ If you conduct security research in good faith within these boundaries and repor
 ## Third-Party Vulnerabilities
 
 Vulnerabilities in upstream third-party projects, models, or system utilities (such as Ollama, Google Gemini/Firebase, ClamAV, `auditd`, Ubuntu/Debian packages, OpenCode, or npm packages) should be reported directly to their respective maintainers. See [LEGAL.md](LEGAL.md) for our complete Third-Party Non-Affiliation & Disclaimer notice.
+
+## Firebase Web Client Configuration (`firebase-applet-config.json`)
+
+`firebase-applet-config.json` contains the Firebase web client configuration (`apiKey`, `projectId`, `appId`, `oAuthClientId`). Per Firebase's security model, a Firebase web `apiKey` is **public-by-design** (used to identify the Firebase project from browser clients, not as a server secret).
+
+- **Server-side secrets**: Server-side `GEMINI_API_KEY` / `API_KEY` credentials are **never** committed to this repository; they are read exclusively from the server environment (`server.ts` / `.env.local`).
+- **Recommended hardening**:
+  1. Restrict the Firebase web `apiKey` in Google Cloud Console → **APIs & Services → Credentials** to **HTTP referrers** (your production domain(s) only) and **API restrictions** (only the Firebase/Identity APIs required by the client).
+  2. Enforce access control in `firestore.rules` and Firebase Storage rules so all data access is governed by authenticated user/role rules rather than key secrecy.
